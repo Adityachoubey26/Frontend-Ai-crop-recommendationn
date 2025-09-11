@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Profile Setup - AgriVoice</title>
+    <link rel="stylesheet" href="css/details.css">
+</head>
+<body>
+    <div class="animated-background"></div>
+    <div class="particles" id="particles"></div>
+
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🌱</div>
+                AgriVoice
+            </a>
+            <a href="index.html" class="back-button">← Back to Home page</a>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <div class="questionnaire-container">
+            <div class="form-header">
+                <h1>Farmer Profile Setup</h1>
+                <p>Help us understand your farming needs better</p>
+            </div>
+
+            <div class="step-indicator">
+                <div class="step-dot active"></div>
+                <div class="step-dot"></div>
+                <div class="step-dot"></div>
+                <div class="step-dot"></div>
+                <div class="step-dot"></div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+
+            <form id="farmerForm">
+                <div class="form-step active" data-step="1">
+                    <div class="question-group">
+                        <label for="farmerName"> आपका नाम क्या है? (What is your name?)</label>
+                        <input type="text" id="farmerName" name="farmerName" class="form-input" placeholder="अपना पूरा नाम दर्ज करें" required>
+                    </div>
+                    <div class="question-group">
+                        <label for="phone">आपका फोन नंबर क्या है? (Phone Number)</label>
+                        <input type="tel" id="phone" name="phone" class="form-input" placeholder="+91 XXXXX XXXXX" required>
+                    </div>
+                    <div class="question-group">
+                        <label for="email">आपका ईमेल पता (Email - Optional)</label>
+                        <input type="email" id="email" name="email" class="form-input" placeholder="example@gmail.com">
+                    </div>
+                </div>
+
+                <div class="form-step" data-step="2">
+                    <div class="question-group">
+                        <label for="village">आप किस गाँव में रहते हैं? (Which village do you live in?)</label>
+                        <input type="text" id="village" name="village" class="form-input" placeholder="अपने गाँव का नाम दर्ज करें" required>
+                    </div>
+                    <div class="question-group">
+                        <label for="district">आपका जिला कौन सा है? (Your District)</label>
+                        <input type="text" id="district" name="district" class="form-input" placeholder="जिले का नाम दर्ज करें" required>
+                    </div>
+                    <div class="question-group">
+                        <label for="state">राज्य (State)</label>
+                        <input type="text" id="state" name="state" class="form-input" placeholder="राज्य का नाम दर्ज करें" required>
+                    </div>
+                </div>
+
+                <div class="form-step" data-step="3">
+                    <div class="question-group">
+                        <label>आप कौन सी फसलें उगाते हैं? (What crops do you grow?)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item"><input type="checkbox" name="crops" value="wheat" id="wheat"><label for="wheat">गेहूँ (Wheat)</label></div>
+                            <div class="checkbox-item"><input type="checkbox" name="crops" value="rice" id="rice"><label for="rice">चावल (Rice)</label></div>
+                            <div class="checkbox-item"><input type="checkbox" name="crops" value="sugarcane" id="sugarcane"><label for="sugarcane">गन्ना (Sugarcane)</label></div>
+                            <div class="checkbox-item"><input type="checkbox" name="crops" value="cotton" id="cotton"><label for="cotton">कपास (Cotton)</label></div>
+                            <div class="checkbox-item"><input type="checkbox" name="crops" value="vegetables" id="vegetables"><label for="vegetables">सब्जियाँ (Vegetables)</label></div>
+                            <div class="checkbox-item"><input type="checkbox" name="crops" value="fruits" id="fruits"><label for="fruits">फल (Fruits)</label></div>
+                        </div>
+                    </div>
+                    <div class="question-group">
+                        <label for="farmSize">आपकी जमीन कितनी है? (Farm size in acres)</label>
+                        <input type="number" id="farmSize" name="farmSize" class="form-input" placeholder="एकड़ में दर्ज करें" required>
+                    </div>
+                </div>
+
+                <div class="form-step" data-step="4">
+                    <div class="question-group">
+                        <label>आप कौन से कीटनाशक/दवाइयाँ इस्तेमाल करते हैं? (What pesticides do you use?)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item"><input type="checkbox" name="pesticides" value="organic" id="organic"><label for="organic">जैविक/प्राकृतिक (Organic)</label></div>
+                            <div class="checkbox-item"><input type="checkbox" name="pesticides" value="urea" id="urea"><label for="urea">यूरिया (Urea)</label></div>
+                            <div class="checkbox-item"><input type="checkbox" name="pesticides" value="dap" id="dap"><label for="dap">डीएपी (DAP)</label></div>
+                            <div class="checkbox-item"><input type="checkbox" name="pesticides" value="insecticides" id="insecticides"><label for="insecticides">कीटनाशक दवा (Insecticides)</label></div>
+                            <div class="checkbox-item"><input type="checkbox" name="pesticides" value="fungicides" id="fungicides"><label for="fungicides">फंगीसाइड (Fungicides)</label></div>
+                        </div>
+                    </div>
+                    <div class="question-group">
+                        <label for="farmingExperience">आप कितने सालों से खेती कर रहे हैं? (Farming experience in years)</label>
+                        <input type="number" id="farmingExperience" name="farmingExperience" class="form-input" placeholder="साल में दर्ज करें" required>
+                    </div>
+                </div>
+
+                <div class="form-step" data-step="5">
+                    <div class="question-group">
+                        <label for="monthlyIncome">आपकी मासिक कमाई लगभग कितनी है? (Monthly income range)</label>
+                        <select id="monthlyIncome" name="monthlyIncome" class="form-input" required>
+                            <option value="">चुनिए</option>
+                            <option value="below-10k">₹10,000 से कम</option>
+                            <option value="10k-25k">₹10,000 - ₹25,000</option>
+                            <option value="25k-50k">₹25,000 - ₹50,000</option>
+                            <option value="50k-100k">₹50,000 - ₹1,00,000</option>
+                            <option value="above-100k">₹1,00,000 से अधिक</option>
+                        </select>
+                    </div>
+                    <div class="question-group">
+                        <label for="monthlySavings">महीने में कितनी बचत हो पाती है? (Monthly savings)</label>
+                        <select id="monthlySavings" name="monthlySavings" class="form-input" required>
+                            <option value="">चुनिए</option>
+                            <option value="no-savings">कोई बचत नहीं</option>
+                            <option value="below-5k">₹5,000 से कम</option>
+                            <option value="5k-15k">₹5,000 - ₹15,000</option>
+                            <option value="15k-30k">₹15,000 - ₹30,000</option>
+                            <option value="above-30k">₹30,000 से अधिक</option>
+                        </select>
+                    </div>
+                    <div class="question-group">
+                        <label>कृषि में मुख्य चुनौतियाँ कौन सी हैं? (Main farming challenges)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item"><input type="checkbox" name="challenges" value="weather" id="weather"><label for="weather">मौसम की समस्या</label></div>
+                            <div class="checkbox-item"><input type="checkbox" name="challenges" value="pests" id="pests"><label for="pests">कीट-पतंगे</label></div>
+                            <div class="checkbox-item"><input type="checkbox" name="challenges" value="water" id="water"><label for="water">पानी की कमी</label></div>
+                            <div class="checkbox-item"><input type="checkbox" name="challenges" value="prices" id="prices"><label for="prices">अच्छी कीमत न मिलना</label></div>
+                            <div class="checkbox-item"><input type="checkbox" name="challenges" value="seeds" id="seeds"><label for="seeds">अच्छे बीज न मिलना</label></div>
+                            <div class="checkbox-item"><input type="checkbox" name="challenges" value="loan" id="loan"><label for="loan">कर्ज की समस्या</label></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="button" id="prevBtn" class="btn btn-secondary" style="display: none;">← Previous</button>
+                    <button type="button" id="nextBtn" class="btn btn-primary">Next →</button>
+                    <button type="submit" id="submitBtn" class="btn btn-primary" style="display: none;">Complete Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="details.js"></script>
+
+    <script>
+        const farmerForm = document.getElementById('farmerForm');
+        const nextButton = document.getElementById('nextBtn');
+
+        // Logic for the final 'Complete Profile' button
+        farmerForm.addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            const submitButton = document.getElementById('submitBtn');
+            submitButton.textContent = 'Saving Profile...';
+            submitButton.disabled = true;
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 1500);
+        });
+
+        // Logic for the 'Next' button
+        nextButton.addEventListener('click', function() {
+            // Check if the current step is the last one
+            // Your details.js likely handles showing/hiding steps.
+            // This code will redirect to dashboard on any 'Next' click for simplicity.
+            nextButton.textContent = 'Loading...';
+            nextButton.disabled = true;
+             setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 500); // Shorter delay for 'Next'
+        });
+    </script>
+</body>
+</html>

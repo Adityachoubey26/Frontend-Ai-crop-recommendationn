@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soil Analysis</title>
+ 
+  <link rel="stylesheet" href="css/soil.css">
+</head>
+<body>
+  <div class="animated-background"></div>
+  <div class="particles" id="particles"></div>
+
+  <header class="header">
+    <a href="index.html" class="logo">🌱 AgriVoice</a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="#soil">Soil Analysis</a></li>
+    </ul>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Soil Analysis Assistant</h1>
+      <p>Answer a few questions and get instant insights about your soil health & best farming practices.</p>
+    </div>
+  </section>
+
+  <section id="soil" class="section">
+    <div class="container">
+      <h2 class="section-title">Soil Questionnaire</h2>
+      <div id="result" class="feature-card" style="display:none;">
+        <h3>🌱 Soil Insights</h3>
+        <p id="result-text"></p>
+      </div>
+      <div id="question-container" class="feature-card">
+        <p id="question-text"></p>
+        <input type="text" id="answer" placeholder="Type your answer here..." />
+        <div class="button-group"> 
+          <button class="btn-primary" onclick="previousQuestion()">Previous</button>
+          <button class="btn-primary" onclick="nextQuestion()">Next</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/soil.js"></script>
+</body>
+</html>

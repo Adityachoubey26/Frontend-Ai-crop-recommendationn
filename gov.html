@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriVoice - Government Schemes</title>
+    <link rel="stylesheet" href="css/gov.css">
+</head>
+<body>
+    <div class="animated-background"></div>
+    <div class="particles" id="particles"></div>
+
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🌱</div>
+                AgriVoice
+            </a>
+            <a href="dashboard.html" class="back-button">← Back to Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <h1 class="page-title">🏛️ Government Schemes and Laws</h1>
+
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-number">47</div>
+                <div class="stat-label">Agricultural Schemes</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">23</div>
+                <div class="stat-label">Agricultural Laws</div>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <span class="filter-label">Filter by:</span>
+            <button class="filter-btn active" onclick="filterSchemes('all')">All</button>
+            <button class="filter-btn" onclick="filterSchemes('schemes')">Schemes</button>
+            <button class="filter-btn" onclick="filterSchemes('laws')">Laws</button>
+            <button class="filter-btn" onclick="filterSchemes('subsidy')">Subsidy</button>
+            <button class="filter-btn" onclick="filterSchemes('insurance')">Insurance</button>
+        </div>
+
+        <div class="schemes-container" id="schemesContainer">
+            <div class="scheme-card" data-category="schemes subsidy">
+                <div class="scheme-header">
+                    <div class="scheme-icon">💰</div>
+                    <div>
+                        <div class="scheme-title">Pradhan Mantri Kisan Samman Nidhi Yojana</div>
+                        <span class="scheme-type">Scheme</span>
+                    </div>
+                </div>
+                <div class="scheme-description">
+                    This scheme provides financial assistance of ₹6,000 per year to small and marginal farmers. The amount is transferred directly to their bank accounts in three equal installments of ₹2,000 each.
+                </div>
+                <div class="scheme-details">
+                    <span class="scheme-year">Launched: 2019</span>
+                   <a target="_blank" href="https://pmfby.gov.in/"> <button class="view-more-btn">View More</button> </a>
+                </div>
+            </div>
+
+            <div class="scheme-card" data-category="schemes insurance">
+                <div class="scheme-header">
+                    <div class="scheme-icon">🛡️</div>
+                    <div>
+                        <div class="scheme-title">Pradhan Mantri Fasal Bima Yojana</div>
+                        <span class="scheme-type">Insurance Scheme</span>
+                    </div>
+                </div>
+                <div class="scheme-description">
+                    This scheme provides protection to farmers against crop loss due to natural calamities, pests, and diseases. A premium of 2% for Kharif crops and 1.5% for Rabi crops has to be paid.
+                </div>
+                <div class="scheme-details">
+                    <span class="scheme-year">Launched: 2016</span>
+                    <a target="_blank" href="https://pmkisan.gov.in/homenew.aspx?aspxerrorpath=/BeneficiaryStatus_New.aspx">
+                    <button class="view-more-btn">View More</button></a>
+                </div>
+            </div>
+
+            <div class="scheme-card" data-category="schemes">
+                <div class="scheme-header">
+                    <div class="scheme-icon">🌱</div>
+                    <div>
+                        <div class="scheme-title">Soil Health Card Scheme</div>
+                        <span class="scheme-type">Scheme</span>
+                    </div>
+                </div>
+                <div class="scheme-description">
+                    Under this scheme, soil health cards are provided to farmers with information on the quality of their soil. This helps farmers use appropriate fertilizers and nutrients.
+                </div>
+                <div class="scheme-details">
+                    <span class="scheme-year">Launched: 2015</span>
+                    <a target="_blank" href="https://www.india.gov.in/spotlight/soil-health-card#tab=tab-1">
+                    <button class="view-more-btn">View More</button> </a>
+                </div>
+            </div>
+
+            <div class="scheme-card" data-category="schemes loans">
+                <div class="scheme-header">
+                    <div class="scheme-icon">💳</div>
+                    <div>
+                        <div class="scheme-title">Kisan Credit Card Scheme</div>
+                        <span class="scheme-type">Loan Scheme</span>
+                    </div>
+                </div>
+                <div class="scheme-description">
+                    This scheme provides timely and adequate credit to farmers for their agricultural activities. A loan of up to ₹3 lakh can be availed at an interest rate of 4%.
+                </div>
+                <div class="scheme-details">
+                    <span class="scheme-year">Launched: 1998</span>
+                    <a target="_blank" href="https://www.myscheme.gov.in/schemes/kcc"><button class="view-more-btn">View More</button></a>
+                </div>
+            </div>
+
+            <div class="scheme-card" data-category="laws">
+                <div class="scheme-header">
+                    <div class="scheme-icon">⚖️</div>
+                    <div>
+                        <div class="scheme-title">Minimum Support Price Law</div>
+                        <span class="scheme-type">Law</span>
+                    </div>
+                </div>
+                <div class="scheme-description">
+                    This law guarantees a Minimum Support Price (MSP) for farmers' crops. The government declares MSP for 23 crops and is responsible for procuring them.
+                </div>
+                <div class="scheme-details">
+                    <span class="scheme-year">Updated: 2022</span>
+                    <a target="_blank" href="https://pib.gov.in/PressReleasePage.aspx?PRID=1864942">
+                    <button class="view-more-btn">View More</button></a>
+                </div>
+            </div>
+
+            <div class="scheme-card" data-category="laws">
+                <div class="scheme-header">
+                    <div class="scheme-icon">🏪</div>
+                    <div>
+                        <div class="scheme-title">Agricultural Produce Market Committee Act</div>
+                        <span class="scheme-type">Law</span>
+                    </div>
+                </div>
+                <div class="scheme-description">
+                    This act regulates the marketing of agricultural products and sets the rules for the operation of mandis. It helps in ensuring fair prices for farmers.
+                </div>
+                <div class="scheme-details">
+                    <span class="scheme-year">Amended: 2020</span>
+                    <a target="_blank" href="https://www.indiacode.nic.in/handle/123456789/15730?locale=en">
+                    <button class="view-more-btn">View More</button></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="important-section">
+            <h3 class="important-title">
+                ⭐ Important Schemes and Laws
+            </h3>
+            <div class="important-grid">
+                <div class="important-item">
+                    <h4>🚜 Submission on Agricultural Mechanization</h4>
+                    <p>Provides 50-80% subsidy on agricultural machinery. Women farmers get an additional 5% discount.</p>
+                </div>
+                <div class="important-item">
+                    <h4>🌾 National Food Security Mission</h4>
+                    <p>Provides seeds, fertilizers, and technical support to increase the production of rice, wheat, and pulses.</p>
+                </div>
+                <div class="important-item">
+                    <h4>💧 Pradhan Mantri Krishi Sinchayee Yojana</h4>
+                    <p>Provides up to 90% subsidy on drip irrigation to deliver water to every field and save water.</p>
+                </div>
+                <div class="important-item">
+                    <h4>📱 e-NAM Portal</h4>
+                    <p>An online trading platform under "One Nation, One Market" that helps farmers get better prices.</p>
+                </div>
+                <div class="important-item">
+                    <h4>🏛️ Farmer Producer Organisation Scheme</h4>
+                    <p>Provides assistance of up to ₹15 lakh for creating FPOs to protect the collective interests of farmers.</p>
+                </div>
+                <div class="important-item">
+                    <h4>🌿 Organic Farming Promotion</h4>
+                    <p>Provides certification, training, and market linkages to promote organic farming.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="js/gov.js"></script>
+</body>
+</html>

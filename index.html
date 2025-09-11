@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriVoice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles to complement Tailwind CSS */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #212b43; /* Dark blue from image */
+            color: #d1d5db; /* Default light text color */
+            overflow-x: hidden;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 50;
+            transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            background-color: rgba(33, 43, 67, 0.8); /* Dark blue transparent */
+            backdrop-filter: blur(10px);
+        }
+
+        .header.scrolled {
+            background-color: rgba(33, 43, 67, 0.95); /* Darker on scroll */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.3;
+        }
+
+        .floating-icon:nth-child(1) { top: 10%; left: 15%; animation-delay: 0s; }
+        .floating-icon:nth-child(2) { top: 20%; right: 10%; animation-delay: 1s; }
+        .floating-icon:nth-child(3) { top: 70%; left: 20%; animation-delay: 2s; }
+        .floating-icon:nth-child(4) { bottom: 10%; right: 25%; animation-delay: 3s; }
+        .floating-icon:nth-child(5) { top: 50%; left: 5%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .feature-card, .stat-card, .tech-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-card:hover, .stat-card:hover, .tech-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Language Switcher Styles */
+        .language-selector {
+            position: relative;
+        }
+        .language-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #1f2937; /* Dark background for dropdown */
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            margin-top: 0.5rem;
+            min-width: 120px;
+            overflow: hidden;
+        }
+        .language-selector:hover .language-dropdown {
+            display: block;
+        }
+        .language-option {
+            padding: 0.75rem 1.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .language-option:hover {
+            background-color: #374151; /* Lighter dark for hover */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="header">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2 text-2xl font-bold text-white">
+                <div class="text-3xl">🌱</div>
+                <span>AgriVoice</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#features" class="text-gray-300 hover:text-green-400 transition" data-key="nav-features">Features</a>
+                <a href="#technology" class="text-gray-300 hover:text-green-400 transition" data-key="nav-technology">Technology</a>
+                <a href="#stats" class="text-gray-300 hover:text-green-400 transition" data-key="nav-impact">Impact</a>
+                <a href="#contact" class="text-gray-300 hover:text-green-400 transition" data-key="nav-contact">Contact</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="language-selector">
+                    <button id="language-switcher-btn" class="flex items-center space-x-2 px-4 py-2 bg-transparent text-gray-200 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        <span id="current-lang">English</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="language-dropdown">
+                        <div class="language-option" data-lang="en">English</div>
+                        <div class="language-option" data-lang="hi">हिन्दी</div>
+                        <div class="language-option" data-lang="nag">नागपुरी</div>
+                    </div>
+                </div>
+                <a href="login.html" class="px-5 py-2.5 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition" data-key="login-btn">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="floating-icons">
+            <div class="floating-icon">🛰️</div>
+            <div class="floating-icon">🌾</div>
+            <div class="floating-icon">🤖</div>
+            <div class="floating-icon">📊</div>
+            <div class="floating-icon">💧</div>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight" data-key="hero-title">AI-Powered Farming Assistant</h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-8" data-key="hero-subtitle">Our website is more than just a farming tool—it’s a complete digital assistant for farmers. From real-time weather alerts and soil health monitoring to mandi prices, government schemes, and a voice-enabled chatbot, everything is designed to make farming simple, efficient, and sustainable. By connecting farmers to modern technologies, actionable insights, and localized support, we aim to transform farming into a smarter, safer, and more profitable profession for every farmer.</p>
+            <div class="flex justify-center">
+                <a href="#features" class="px-8 py-4 bg-green-600 text-white font-bold rounded-full shadow-lg hover:bg-green-700 transform hover:scale-105 transition" data-key="hero-button">Explore Platform</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-white" data-key="features-title">Agricultural Monitoring</h2>
+            <p class="text-lg text-gray-300 text-center max-w-2xl mx-auto mb-12" data-key="features-subtitle">Harness the power of AI and remote sensing to transform traditional farming into precision agriculture.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="feature-card bg-slate-800 p-8 rounded-xl shadow-sm h-full">
+                    <div class="text-5xl mb-4">⛅</div>
+                    <h3 class="text-2xl font-bold mb-2 text-white" data-key="feature-weather-title">Weather</h3>
+                    <p class="text-gray-300" data-key="feature-weather-desc">Provides hyper-local, color-coded weather alerts with practical crop recommendations, helping farmers prevent losses and boost productivity effectively.</p>
+                </div>
+
+                <div class="feature-card bg-slate-800 p-8 rounded-xl shadow-sm h-full">
+                    <div class="text-5xl mb-4">🌱</div>
+                    <h3 class="text-2xl font-bold mb-2 text-white" data-key="feature-soil-title">Soil</h3>
+                    <p class="text-gray-300" data-key="feature-soil-desc">Farmers get soil insights: pH, moisture, fertility, crop suggestions, organic solutions, lab contacts, and alerts—enabling smarter, risk-free farming.</p>
+                </div>
+
+                <div class="feature-card bg-slate-800 p-8 rounded-xl shadow-sm h-full">
+                    <div class="text-5xl mb-4">🏛️</div>
+                    <h3 class="text-2xl font-bold mb-2 text-white" data-key="feature-schemes-title">Government Schemes</h3>
+                    <p class="text-gray-300" data-key="feature-schemes-desc">Explains government schemes simply in local language, with step-by-step guidance, helping farmers access benefits, save costs, and increase productivity.</p>
+                </div>
+
+                <div class="feature-card bg-slate-800 p-8 rounded-xl shadow-sm h-full">
+                    <div class="text-5xl mb-4">📈</div>
+                    <h3 class="text-2xl font-bold mb-2 text-white" data-key="feature-market-title">Market Prices</h3>
+                    <p class="text-gray-300" data-key="feature-market-desc">Shows current mandi prices, past trends, and nearby market comparisons, giving farmers transparent information to plan sales, avoid middlemen, maximize profits, and make smarter, timely selling decisions.</p>
+                </div>
+
+                <div class="feature-card bg-slate-800 p-8 rounded-xl shadow-sm">
+                    <div class="text-5xl mb-4">🤖</div>
+                    <h3 class="text-2xl font-bold mb-2 text-white" data-key="feature-chatbot-title">ChatBot</h3>
+                    <p class="text-gray-300" data-key="feature-chatbot-desc">Voice-enabled multilingual chatbot lets farmers ask in local language, get instant answers on crops, soil, pests, or weather, removing literacy barriers and acting as a personal digital assistant.</p>
+                </div>
+
+                <div class="feature-card bg-slate-800 p-8 rounded-xl shadow-sm h-full">
+                    <div class="text-5xl mb-4">📝</div>
+                    <h3 class="text-2xl font-bold mb-2 text-white" data-key="feature-summary-title">Summary</h3>
+                    <p class="text-gray-300" data-key="feature-summary-desc">Our platform tracks weekly, monthly, and yearly progress—showing savings, crop health, actions, and weather trends—helping farmers review decisions, plan ahead, and make farming more profitable and efficient.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="stats" class="py-20 bg-black bg-opacity-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-white" data-key="stats-title">Measurable Agricultural Impact</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="stat-card bg-slate-800 p-8 rounded-xl shadow-lg">
+                    <div class="text-5xl font-extrabold text-green-400 mb-2">70%</div>
+                    <div class="text-lg font-medium text-gray-200" data-key="stat-yield">Yield Increase</div>
+                </div>
+                <div class="stat-card bg-slate-800 p-8 rounded-xl shadow-lg">
+                    <div class="text-5xl font-extrabold text-green-400 mb-2">50%</div>
+                    <div class="text-lg font-medium text-gray-200" data-key="stat-cost">Cost Reduction</div>
+                </div>
+                <div class="stat-card bg-slate-800 p-8 rounded-xl shadow-lg">
+                    <div class="text-5xl font-extrabold text-green-400 mb-2">85%</div>
+                    <div class="text-lg font-medium text-gray-200" data-key="stat-detection">Early Detection</div>
+                </div>
+                <div class="stat-card bg-slate-800 p-8 rounded-xl shadow-lg">
+                    <div class="text-5xl font-extrabold text-green-400 mb-2">96%</div>
+                    <div class="text-lg font-medium text-gray-200" data-key="stat-accuracy">Accuracy Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="technology" class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-white" data-key="tech-title">Powered by Advanced Technology</h2>
+            <p class="text-lg text-gray-300 text-center max-w-2xl mx-auto mb-12" data-key="tech-subtitle">Built on industry-leading platforms and frameworks for maximum performance.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="tech-card bg-slate-800 p-8 rounded-xl shadow-sm">
+                    <h3 class="text-xl font-bold mb-2 text-white" data-key="tech-1-title">🔬 Farmer-Friendly & Inclusive</h3>
+                    <p class="text-gray-300" data-key="tech-1-desc">Multilingual + Voice support removes language and literacy barriers.</p>
+                </div>
+                <div class="tech-card bg-slate-800 p-8 rounded-xl shadow-sm">
+                    <h3 class="text-xl font-bold mb-2 text-white" data-key="tech-2-title">🖼️ Hyper-Localized Advisory</h3>
+                    <p class="text-gray-300" data-key="tech-2-desc">Weather, soil and crop insights personalized for each region.</p>
+                </div>
+                <div class="tech-card bg-slate-800 p-8 rounded-xl shadow-sm">
+                    <h3 class="text-xl font-bold mb-2 text-white" data-key="tech-3-title">🧠 Bridge To Agri-Tech</h3>
+                    <p class="text-gray-300" data-key="tech-3-desc">Connects farmers with new technologies, tools and modern practices.</p>
+                </div>
+                <div class="tech-card bg-slate-800 p-8 rounded-xl shadow-sm">
+                    <h3 class="text-xl font-bold mb-2 text-white" data-key="tech-4-title">🌐 End-To-End Empowerment</h3>
+                    <p class="text-gray-300" data-key="tech-4-desc">Knowledge, prices, schemes, and tech access on one simple platform.</p>
+                </div>
+                <div class="tech-card bg-slate-800 p-8 rounded-xl shadow-sm">
+                    <h3 class="text-xl font-bold mb-2 text-white" data-key="tech-5-title">☁️ Cloud Infrastructure</h3>
+                    <p class="text-gray-300" data-key="tech-5-desc">Scalable cloud computing for real-time processing and enterprise-grade security.</p>
+                </div>
+                <div class="tech-card bg-slate-800 p-8 rounded-xl shadow-sm">
+                    <h3 class="text-xl font-bold mb-2 text-white" data-key="tech-6-title">📱 AgriOverview</h3>
+                    <p class="text-gray-300" data-key="tech-6-desc">Farm summaries via SMS and Gmail: monthly and yearly updates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-green-600 text-white text-center">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4" data-key="cta-title">Ready to Transform Your Agriculture?</h2>
+            <p class="text-lg mb-8" data-key="cta-subtitle">Get started with the agricultural revolution with AI-powered crop monitoring.</p>
+            <a href="#" class="px-8 py-4 bg-white text-green-600 font-bold rounded-full shadow-lg hover:bg-gray-100 transform hover:scale-105 transition" data-key="cta-button">Get Started</a>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-transparent py-12">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <h4 class="text-xl font-bold text-white mb-4">AgriVoice</h4>
+                <p class="text-gray-400" data-key="footer-desc">Revolutionizing agriculture through AI-powered crop monitoring and precision farming solutions.</p>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold text-white mb-4" data-key="footer-product">Product</h4>
+                <a href="#features" class="block text-gray-400 hover:text-white mb-2" data-key="footer-features">Features</a>
+                <a href="#technology" class="block text-gray-400 hover:text-white mb-2" data-key="footer-technology">Technology</a>
+                <a href="#" class="block text-gray-400 hover:text-white mb-2" data-key="footer-pricing">Pricing</a>
+                <a href="#" class="block text-gray-400 hover:text-white" data-key="footer-support">Support</a>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold text-white mb-4" data-key="footer-contact-us">Contact Us</h4>
+                <p class="text-gray-400 mb-1" data-key="footer-address">123 Agri Lane, Farmerstown, FS 12345</p>
+                <p class="text-gray-400" data-key="footer-email">contact@agrivoice.com</p>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold text-white mb-4" data-key="footer-follow-us">Follow Us</h4>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" /></svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12.014c0 4.437 2.865 8.199 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12.014C22 6.477 17.523 2 12 2z" clip-rule="evenodd" /></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="mt-12 border-t border-gray-700 pt-8 text-center text-gray-500">
+            <p data-key="footer-copyright">&copy; 2025 AgriVoice. All rights reserved. Transforming agriculture through innovation.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const header = document.querySelector('.header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            const translations = {
+                en: {
+                    "nav-features": "Features", "nav-technology": "Technology", "nav-impact": "Impact", "nav-contact": "Contact", "login-btn": "Login", "hero-title": "AI-Powered Farming Assistant", "hero-subtitle": "Our website is more than just a farming tool—it’s a complete digital assistant for farmers. From real-time weather alerts and soil health monitoring to mandi prices, government schemes, and a voice-enabled chatbot, everything is designed to make farming simple, efficient, and sustainable. By connecting farmers to modern technologies, actionable insights, and localized support, we aim to transform farming into a smarter, safer, and more profitable profession for every farmer.", "hero-button": "Explore Platform", "features-title": "Agricultural Monitoring", "features-subtitle": "Harness the power of AI and remote sensing to transform traditional farming into precision agriculture.", "feature-weather-title": "Weather", "feature-weather-desc": "Provides hyper-local, color-coded weather alerts with practical crop recommendations, helping farmers prevent losses and boost productivity effectively.", "feature-soil-title": "Soil", "feature-soil-desc": "Farmers get soil insights: pH, moisture, fertility, crop suggestions, organic solutions, lab contacts, and alerts—enabling smarter, risk-free farming.", "feature-schemes-title": "Government Schemes", "feature-schemes-desc": "Explains government schemes simply in local language, with step-by-step guidance, helping farmers access benefits, save costs, and increase productivity.", "feature-market-title": "Market Prices", "feature-market-desc": "Shows current mandi prices, past trends, and nearby market comparisons, giving farmers transparent information to plan sales, avoid middlemen, maximize profits, and make smarter, timely selling decisions.", "feature-chatbot-title": "ChatBot", "feature-chatbot-desc": "Voice-enabled multilingual chatbot lets farmers ask in local language, get instant answers on crops, soil, pests, or weather, removing literacy barriers and acting as a personal digital assistant.", "feature-summary-title": "Summary", "feature-summary-desc": "Our platform tracks weekly, monthly, and yearly progress—showing savings, crop health, actions, and weather trends—helping farmers review decisions, plan ahead, and make farming more profitable and efficient.", "stats-title": "Measurable Agricultural Impact", "stat-yield": "Yield Increase", "stat-cost": "Cost Reduction", "stat-detection": "Early Detection", "stat-accuracy": "Accuracy Rate", "tech-title": "Powered by Advanced Technology", "tech-subtitle": "Built on industry-leading platforms and frameworks for maximum performance.", "tech-1-title": "🔬 Farmer-Friendly & Inclusive", "tech-1-desc": "Multilingual + Voice support removes language and literacy barriers.", "tech-2-title": "🖼️ Hyper-Localized Advisory", "tech-2-desc": "Weather, soil and crop insights personalized for each region.", "tech-3-title": "🧠 Bridge To Agri-Tech", "tech-3-desc": "Connects farmers with new technologies, tools and modern practices.", "tech-4-title": "🌐 End-To-End Empowerment", "tech-4-desc": "Knowledge, prices, schemes, and tech access on one simple platform.", "tech-5-title": "☁️ Cloud Infrastructure", "tech-5-desc": "Scalable cloud computing for real-time processing and enterprise-grade security.", "tech-6-title": "📱 AgriOverview", "tech-6-desc": "Farm summaries via SMS and Gmail: monthly and yearly updates.", "cta-title": "Ready to Transform Your Agriculture?", "cta-subtitle": "Get started with the agricultural revolution with AI-powered crop monitoring.", "cta-button": "Get Started", "footer-desc": "Revolutionizing agriculture through AI-powered crop monitoring and precision farming solutions.", "footer-product": "Product", "footer-features": "Features", "footer-technology": "Technology", "footer-pricing": "Pricing", "footer-support": "Support", "footer-contact-us": "Contact Us", "footer-address": "123 Agri Lane, Farmerstown, FS 12345", "footer-email": "contact@agrivoice.com", "footer-follow-us": "Follow Us", "footer-copyright": "© 2025 AgriVoice. All rights reserved. Transforming agriculture through innovation.",
+                },
+                hi: {
+                    "nav-features": "विशेषताएँ", "nav-technology": "तकनीक", "nav-impact": "प्रभाव", "nav-contact": "संपर्क", "login-btn": "लॉग इन करें", "hero-title": "एआई-संचालित खेती सहायक", "hero-subtitle": "हमारी वेबसाइट सिर्फ एक खेती का उपकरण नहीं है - यह किसानों के लिए एक संपूर्ण डिजिटल सहायक है। वास्तविक समय के मौसम अलर्ट और मिट्टी के स्वास्थ्य की निगरानी से लेकर मंडी की कीमतों, सरकारी योजनाओं और वॉयस-सक्षम चैटबॉट तक, सब कुछ खेती को सरल, कुशल और टिकाऊ बनाने के लिए डिज़ाइन किया गया है। किसानों को आधुनिक तकनीकों, कार्रवाई योग्य अंतर्दृष्टि और स्थानीय समर्थन से जोड़कर, हमारा लक्ष्य हर किसान के लिए खेती को एक बेहतर, सुरक्षित और अधिक लाभदायक पेशा बनाना है।", "hero-button": "प्लेटफ़ॉर्म देखें", "features-title": "कृषि निगरानी", "features-subtitle": "पारंपरिक खेती को सटीक खेती में बदलने के लिए एआई और रिमोट सेंसिंग की शक्ति का उपयोग करें।", "feature-weather-title": "मौसम", "feature-weather-desc": "व्यावहारिक फसल सिफारिशों के साथ हाइपर-लोकल, कलर-कोडेड मौसम अलर्ट प्रदान करता है, जिससे किसानों को नुकसान रोकने और उत्पादकता बढ़ाने में मदद मिलती है।", "feature-soil-title": "मिट्टी", "feature-soil-desc": "किसानों को मिट्टी की जानकारी मिलती है: पीएच, नमी, उर्वरता, फसल सुझाव, जैविक समाधान, लैब संपर्क और अलर्ट - जिससे बेहतर, जोखिम-मुक्त खेती संभव होती है।", "feature-schemes-title": "सरकारी योजनाएं", "feature-schemes-desc": "सरकारी योजनाओं को स्थानीय भाषा में सरल रूप से समझाता है, चरण-दर-चरण मार्गदर्शन के साथ, जिससे किसानों को लाभ उठाने, लागत बचाने और उत्पादकता बढ़ाने में मदद मिलती है।", "feature-market-title": "बाजार मूल्य", "feature-market-desc": "मौजूदा मंडी मूल्य, पिछले रुझान और आस-पास के बाजारों की तुलना दिखाता है, जिससे किसानों को बिक्री की योजना बनाने, बिचौलियों से बचने, मुनाफे को अधिकतम करने और बेहतर, समय पर बिक्री निर्णय लेने के लिए पारदर्शी जानकारी मिलती है।", "feature-chatbot-title": "चैटबॉट", "feature-chatbot-desc": "वॉयस-सक्षम बहुभाषी चैटबॉट किसानों को स्थानीय भाषा में पूछने, फसलों, मिट्टी, कीटों या मौसम पर तुरंत जवाब पाने की सुविधा देता है, जिससे साक्षरता की बाधाएं दूर होती हैं और यह एक व्यक्तिगत डिजिटल सहायक के रूप में काम करता है।", "feature-summary-title": "सारांश", "feature-summary-desc": "हमारा प्लेटफ़ॉर्म साप्ताहिक, मासिक और वार्षिक प्रगति को ट्रैक करता है - बचत, फसल स्वास्थ्य, कार्यों और मौसम के रुझानों को दिखाते हुए - किसानों को निर्णयों की समीक्षा करने, आगे की योजना बनाने और खेती को अधिक लाभदायक और कुशल बनाने में मदद करता है।", "stats-title": "मापने योग्य कृषि प्रभाव", "stat-yield": "उपज में वृद्धि", "stat-cost": "लागत में कमी", "stat-detection": "प्रारंभिक पहचान", "stat-accuracy": "सटीकता दर", "tech-title": "उन्नत प्रौद्योगिकी द्वारा संचालित", "tech-subtitle": "अधिकतम प्रदर्शन के लिए उद्योग-अग्रणी प्लेटफार्मों और फ्रेमवर्क पर निर्मित।", "tech-1-title": "🔬 किसान-हितैषी और समावेशी", "tech-1-desc": "बहुभाषी + वॉयस समर्थन भाषा और साक्षरता बाधाओं को दूर करता है।", "tech-2-title": "🖼️ हाइपर-लोकलाइज्ड सलाह", "tech-2-desc": "प्रत्येक क्षेत्र के लिए व्यक्तिगत मौसम, मिट्टी और फसल की जानकारी।", "tech-3-title": "🧠 कृषि-तकनीक से जुड़ाव", "tech-3-desc": "किसानों को नई तकनीकों, उपकरणों और आधुनिक प्रथाओं से जोड़ता है।", "tech-4-title": "🌐 संपूर्ण सशक्तिकरण", "tech-4-desc": "ज्ञान, मूल्य, योजनाएं और तकनीकी पहुंच एक सरल मंच पर।", "tech-5-title": "☁️ क्लाउड इंफ्रास्ट्रक्चर", "tech-5-desc": "वास्तविक समय प्रसंस्करण और एंटरप्राइज-ग्रेड सुरक्षा के लिए स्केलेबल क्लाउड कंप्यूटिंग।", "tech-6-title": "📱 कृषि अवलोकन", "tech-6-desc": "एसएमएस और जीमेल के माध्यम से खेत का सारांश: मासिक और वार्षिक अपडेट।", "cta-title": "क्या आप अपनी कृषि को बदलने के लिए तैयार हैं?", "cta-subtitle": "एआई-संचालित फसल निगरानी के साथ कृषि क्रांति की शुरुआत करें।", "cta-button": "शुरू करें", "footer-desc": "एआई-संचालित फसल निगरानी और सटीक कृषि समाधानों के माध्यम से कृषि में क्रांति लाना।", "footer-product": "उत्पाद", "footer-features": "विशेषताएँ", "footer-technology": "तकनीक", "footer-pricing": "मूल्य निर्धारण", "footer-support": "सहायता", "footer-contact-us": "हमसे संपर्क करें", "footer-address": "123 कृषि लेन, किसानटाउन, एफएस 12345", "footer-email": "contact@agrivoice.com", "footer-follow-us": "हमें फॉलो करें", "footer-copyright": "© 2025 एग्रीवॉयस। सर्वाधिकार सुरक्षित। नवाचार के माध्यम से कृषि को बदलना।",
+                },
+                nag: {
+                    "nav-features": "विसेसता मन", "nav-technology": "तकनीक", "nav-impact": "असर", "nav-contact": "संपर्क", "login-btn": "लॉग इन करू", "hero-title": "एआई से चले वाला खेती सहायक", "hero-subtitle": "हमर वेबसाइट खाली खेती कर औजार नखे - ई किसान मन लागिन पूरा डिजिटल सहायक आहे। असली समय कर मौसम चेतावनी आर माटी कर स्वास्थ्य निगरानी से लेके मंडी भाव, सरकारी योजना, आर आवाज से चले वाला चैटबॉट तक, सब कुछ खेती के सरल, कुशल, आर टिकाऊ बनाए लागिन डिजाइन करल गेल आहे। किसान मन के नया तकनीक, काम कर जानकारी, आर स्थानीय मदद से जोड़ के, हमर मकसद हर किसान लागिन खेती के एगो होशियार, सुरक्षित, आर ढेर फायदा वाला पेशा बनाएक आहे।", "hero-button": "प्लेटफ़ॉर्म देखू", "features-title": "खेती कर निगरानी", "features-subtitle": "पुरान खेती के सटीक खेती में बदले लागिन एआई आर रिमोट सेंसिंग कर ताकत कर उपयोग करू।", "feature-weather-title": "मौसम", "feature-weather-desc": "फसल कर व्यावहारिक सलाह कर संगे एकदम स्थानीय, रंग-कोड वाला मौसम चेतावनी देवेला, जेसे किसान मन के नुकसान से बचावे आर उपज बढ़ावे में मदद मिलेला।", "feature-soil-title": "माटी", "feature-soil-desc": "किसान मन के माटी कर जानकारी मिलेला: पीएच, नमी, उर्वरता, फसल सुझाव, जैविक उपाय, लैब संपर्क, आर चेतावनी - जेसे होशियार, बिना जोखिम कर खेती होवेला।", "feature-schemes-title": "सरकारी योजना मन", "feature-schemes-desc": "सरकारी योजना मन के स्थानीय भाषा में आसानी से समझावेला, एक-एक कदम कर मार्गदर्शन कर संगे, जेसे किसान मन के लाभ मिले, खरचा बचे, आर उपज बढ़े।", "feature-market-title": "बाजार भाव", "feature-market-desc": "अभी कर मंडी भाव, पुरान ट्रेंड, आर आस-पास कर बाजार से तुलना देखावेला, जेसे किसान मन के बिक्री कर योजना बनाए, बिचौलिया से बचे, मुनाफा बढ़ावे, आर सही समय पर बिक्री कर होशियार निर्णय लेवे लागिन पारदर्शी जानकारी मिलेला।", "feature-chatbot-title": "चैटबॉट", "feature-chatbot-desc": "आवाज से चले वाला बहुभाषी चैटबॉट किसान मन के स्थानीय भाषा में पूछे, फसल, माटी, कीड़ा, चाहे मौसम पर तुरंत जवाब पाए कर सुविधा देवेला, जेसे पढ़े-लिखे कर बाधा दूर होवेला आर ई एगो व्यक्तिगत डिजिटल सहायक जइसन काम करेला।", "feature-summary-title": "सारांश", "feature-summary-desc": "हमर प्लेटफ़ॉर्म हफ्ता, महीना, आर साल कर प्रगति के ट्रैक करेला - बचत, फसल कर स्वास्थ्य, काम, आर मौसम कर ट्रेंड देखावेला - जेसे किसान मन के आपन निर्णय के समीक्षा करे, आगे कर योजना बनाए, आर खेती के ढेर फायदा वाला आर कुशल बनाए में मदद मिलेला।", "stats-title": "नापे जोगा खेती कर असर", "stat-yield": "उपज में बढ़ोतरी", "stat-cost": "खरचा में कमी", "stat-detection": "पहिले पता चलेक", "stat-accuracy": "सटीकता दर", "tech-title": "उन्नत तकनीक से चले वाला", "tech-subtitle": "सबसे बढ़िया प्रदर्शन लागिन उद्योग में सबसे आगे वाला प्लेटफ़ॉर्म आर फ्रेमवर्क पर बनल आहे।", "tech-1-title": "🔬 किसान-दोस्त आर सबके लागिन", "tech-1-desc": "बहुभाषी + आवाज समर्थन भाषा आर पढ़े-लिखे कर बाधा के दूर करेला।", "tech-2-title": "🖼️ एकदम स्थानीय सलाह", "tech-2-desc": "हर क्षेत्र लागिन व्यक्तिगत मौसम, माटी आर फसल कर जानकारी।", "tech-3-title": "🧠 कृषि-तकनीक से जुड़ाव", "tech-3-desc": "किसान मन के नया तकनीक, औजार आर आधुनिक तरीका से जोड़ेला।", "tech-4-title": "🌐 पूरा सशक्तिकरण", "tech-4-desc": "ज्ञान, भाव, योजना, आर तकनीक तक पहुँच एगो सरल मंच पर।", "tech-5-title": "☁️ क्लाउड इंफ्रास्ट्रक्चर", "tech-5-desc": "असली समय में प्रोसेसिंग आर एंटरप्राइज-ग्रेड सुरक्षा लागिन स्केलेबल क्लाउड कंप्यूटिंग।", "tech-6-title": "📱 कृषि अवलोकन", "tech-6-desc": "एसएमएस आर जीमेल से खेत कर सारांश: महीना आर साल कर अपडेट।", "cta-title": "का तूं आपन खेती के बदले लागिन तइयार हइस?", "cta-subtitle": "एआई से चले वाला फसल निगरानी कर संगे खेती क्रांति कर शुरुआत करू।", "cta-button": "शुरू करू", "footer-desc": "एआई-संचालित फसल निगरानी आर सटीक खेती समाधान के माध्यम से खेती में क्रांति लाना।", "footer-product": "उत्पाद", "footer-features": "विसेसता मन", "footer-technology": "तकनीक", "footer-pricing": "दाम", "footer-support": "मदद", "footer-contact-us": "हमसे संपर्क करू", "footer-address": "123 कृषि लेन, किसानटाउन, एफएस 12345", "footer-email": "contact@agrivoice.com", "footer-follow-us": "हमें फॉलो करू", "footer-copyright": "© 2025 एग्रीवॉयस। सब अधिकार सुरक्षित। नवाचार के माध्यम से खेती के बदलना।",
+                },
+            };
+
+            const languageOptions = document.querySelectorAll('.language-option');
+            const currentLangSpan = document.getElementById('current-lang');
+            const elementsToTranslate = document.querySelectorAll('[data-key]');
+
+            const changeLanguage = (lang) => {
+                elementsToTranslate.forEach(element => {
+                    const key = element.getAttribute('data-key');
+                    if (translations[lang] && translations[lang][key]) {
+                        element.innerText = translations[lang][key];
+                    }
+                });
+                
+                const langName = { en: 'English', hi: 'हिन्दी', nag: 'नागपुरी' };
+                currentLangSpan.innerText = langName[lang];
+            };
+
+            languageOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    const selectedLang = option.getAttribute('data-lang');
+                    changeLanguage(selectedLang);
+                });
+            });
+
+            changeLanguage('en');
+
+        });
+    </script>
+    
+    <script>
+      function openChatbot() {
+        if (window.watsonAssistantInstance) {
+          window.watsonAssistantInstance.openWindow();
+        }
+      }
+
+      window.watsonAssistantChatOptions = {
+        integrationID: "c7aec7da-cb76-4e49-a1ed-63ef6774d9e2",
+        region: "eu-de",
+        serviceInstanceID: "37bd9849-f5bb-4bc4-840b-000d8142d3bb",
+        onLoad: async (instance) => {
+          window.watsonAssistantInstance = instance;
+          await instance.render();
+        },
+        showLauncher: false // Hides the default floating chat button
+      };
+      
+      setTimeout(function(){
+        const t=document.createElement('script');
+        t.src="https://web-chat.global.assistant.watson.appdomain.cloud/versions/" + (window.watsonAssistantChatOptions.clientVersion || 'latest') + "/WatsonAssistantChatEntry.js";
+        document.head.appendChild(t);
+      });
+    </script>
+
+</body>
+</html>

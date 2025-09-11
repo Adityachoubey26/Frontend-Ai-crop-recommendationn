@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriVoice Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="animated-background"></div>
+    <div class="particles" id="particles"></div>
+
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🌱</div>
+                AgriVoice
+            </a>
+            <div class="user-info">
+                <div class="user-avatar">AR</div>
+                <div class="user-details">
+                    <h3>AgriAdda</h3>
+                    <p>Mandro- Jharkhand</p>
+                    <p>Farming - Wheat</p>
+                </div>
+
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <section class="welcome-section">
+            <h1>Welcome Back, AgriAdda! </h1>
+            <p>Choose a service to manage your farm efficiently</p>
+        </section>
+
+        <section class="activity-dashboard">
+            <h2 class="activity-title">Farm Activity Monitor</h2>
+            <div class="activity-grid">
+                <div class="activity-card weather-clear" id="weatherCard">
+                    <div class="activity-status"></div>
+                    <div class="activity-icon">☀️</div>
+                    <div class="activity-label">Weather</div>
+                    <div class="activity-value" id="weatherValue">Clear</div>
+                    <div class="activity-unit">Sunny Day</div>
+                </div>
+
+                <div class="activity-card temp-moderate" id="temperatureCard">
+                    <div class="activity-status"></div>
+                    <div class="activity-icon">🌡️</div>
+                    <div class="activity-label">Temperature</div>
+                    <div class="activity-value" id="temperatureValue">28</div>
+                    <div class="activity-unit">°C</div>
+                </div>
+
+                <div class="activity-card soil-good" id="soilCard">
+                    <div class="activity-status"></div>
+                    <div class="activity-icon">🌿</div>
+                    <div class="activity-label">Soil Health</div>
+                    <div class="activity-value" id="soilValue">Good</div>
+                    <div class="activity-unit">pH 6.8</div>
+                </div>
+
+                <div class="activity-card crop-excellent" id="cropCard">
+                    <div class="activity-status"></div>
+                    <div class="activity-icon">🌾</div>
+                    <div class="activity-label">Crop Health</div>
+                    <div class="activity-value" id="cropValue">Excellent</div>
+                    <div class="activity-unit">95% Growth</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card weather-card" onclick="navigateToWeather()">
+                <div class="card-icon">⛅</div>
+                <h3 class="card-title">Weather Monitoring</h3>
+                <p class="card-description">Get real-time weather alerts and forecasts for your location</p>
+            </div>
+
+            <div class="dashboard-card soil-card" onclick="navigateToSoil()">
+                <div class="card-icon">🌱</div>
+                <h3 class="card-title">Soil Analysis</h3>
+                <p class="card-description">Monitor soil health, pH levels, and get crop recommendations</p>
+            </div>
+
+            <div class="dashboard-card schemes-card" onclick="navigateToSchemes()">
+                <div class="card-icon">🏛️</div>
+                <h3 class="card-title">Government Schemes</h3>
+                <p class="card-description">Explore available schemes and subsidies for farmers</p>
+            </div>
+
+            <div class="dashboard-card market-card" onclick="navigateToMarket()">
+                <div class="card-icon">📈</div>
+                <h3 class="card-title">Market Prices</h3>
+                <p class="card-description">Track current mandi prices and market trends</p>
+            </div>
+
+            <div class="dashboard-card chatbot-card" onclick="navigateToChatbot()">
+                <div class="card-icon">🤖</div>
+                <h3 class="card-title">AI Assistant</h3>
+                <p class="card-description">Chat with our AI for instant farming advice</p>
+            </div>
+
+            <div class="dashboard-card summary-card" onclick="navigateToSummary()">
+                <div class="card-icon">📊</div>
+                <h3 class="card-title">Farm Summary</h3>
+                <p class="card-description">View your progress reports and analytics</p>
+            </div>
+        </div>
+    </main>
+
+    <div class="quick-actions">
+        <a href="#" class="quick-action-btn" onclick="navigateToChatbot()" title="Quick Chat">
+            💬
+        </a>
+    </div>
+    
+    <script>
+        // --- Navigation Functions for Dashboard Cards ---
+        function navigateToWeather() {
+            window.location.href = 'weather.html';
+        }
+
+        function navigateToSoil() {
+            window.location.href = 'soil.html';
+        }
+
+        function navigateToSchemes() {
+            window.location.href = 'gov.html';
+        }
+
+        function navigateToMarket() {
+            window.location.href = 'market.html';
+        }
+
+        function navigateToSummary() {
+            window.location.href = 'summary.html';
+        }
+
+        function logout() {
+            // Redirects to the home page on logout
+            window.location.href = 'index.html';
+        }
+
+        // --- Chatbot Integration ---
+        function navigateToChatbot() {
+            if (window.watsonAssistantInstance) {
+                window.watsonAssistantInstance.openWindow();
+            }
+        }
+
+        // Standard IBM Watson Assistant integration script
+        window.watsonAssistantChatOptions = {
+            integrationID: "c7aec7da-cb76-4e49-a1ed-63ef6774d9e2",
+            region: "eu-de",
+            serviceInstanceID: "37bd9849-f5bb-4bc4-840b-000d8142d3bb",
+            onLoad: async (instance) => {
+                window.watsonAssistantInstance = instance;
+                await instance.render();
+            },
+            showLauncher: false // Hides the default floating chat button
+        };
+        
+        setTimeout(function(){
+            const t = document.createElement('script');
+            t.src = "https://web-chat.global.assistant.watson.appdomain.cloud/versions/" + (window.watsonAssistantChatOptions.clientVersion || 'latest') + "/WatsonAssistantChatEntry.js";
+            document.head.appendChild(t);
+        });
+    </script>
+</body>
+</html>

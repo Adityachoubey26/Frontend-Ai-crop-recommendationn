@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather - AgriVoice</title>
+    <link rel="stylesheet" href="css/weather.css">
+</head>
+<body>
+    <div class="animated-background"></div>
+    <div class="particles" id="particles"></div>
+
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🌱</div>
+                AgriVoice - Weather
+            </a>
+            <a href="dashboard.html" class="back-btn">← Back to Dashboard</a>
+        </nav>
+    </header>
+
+    <div class="weather-alert alert-green" id="weatherAlert">
+        🌟 Perfect weather for farming! Good temperature and clear skies ahead.
+    </div>
+
+    <main class="main-content">
+        <div class="weather-container">
+            <div class="weather-left">
+                <div class="today-weather">
+                    <div class="today-header">
+                        <div class="weather-icon" id="todayIcon">☀️</div>
+                        <div class="today-info">
+                            <h2>Today's Weather</h2>
+                            <div class="temperature" id="todayTemp">28°C</div>
+                            <p id="todayDesc">Clear and Sunny</p>
+                        </div>
+                    </div>
+                    
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <div class="detail-value" id="humidity">65%</div>
+                            <div class="detail-label">Humidity</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-value" id="windSpeed">12</div>
+                            <div class="detail-label">Wind (km/h)</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-value" id="rainfall">0mm</div>
+                            <div class="detail-label">Rainfall</div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <div class="forecast-container">
+                <div class="forecast-card">
+                    <div class="forecast-day">Day 2 (Tomorrow)</div>
+                    <div class="forecast-icon">⛅</div>
+                    <div class="forecast-temp">26°C</div>
+                    <div class="forecast-desc">Partly Cloudy</div>
+                </div>
+                
+                <div class="forecast-card">
+                    <div class="forecast-day">Day 3 (Day After)</div>
+                    <div class="forecast-icon">🌦️</div>
+                    <div class="forecast-temp">24°C</div>
+                    <div class="forecast-desc">Light Rain Expected</div>
+                </div>
+            </div>
+            </div>
+
+            <div class="weather-trends">
+                <h3 class="trends-title">3-Day Weather Trends</h3>
+                
+                <div class="trend-item">
+                    <div class="trend-day">📅 Today</div>
+                    <div class="trend-advice">Perfect day for outdoor farming activities. Good sunlight for crops and low risk of weather damage.</div>
+                </div>
+                
+                <div class="trend-item">
+                    <div class="trend-day">📅 Tomorrow</div>
+                    <div class="trend-advice">Slightly cooler with some clouds. Good for soil work and planting. No irrigation needed.</div>
+                </div>
+                
+                <div class="trend-item">
+                    <div class="trend-day">📅 Day After</div>
+                    <div class="trend-advice">Light rain expected. Perfect natural irrigation for crops. Avoid heavy machinery work.</div>
+                </div>
+                
+                <div style="margin-top: 2rem; padding: 1rem; background: rgba(16, 185, 129, 0.1); border-radius: 10px;">
+                    <div style="color: #10b981; font-weight: 600; margin-bottom: 0.5rem;">💡 Farming Tip</div>
+                    <div style="color: #d1d5db; font-size: 0.9rem;">
+                        This week looks great for crop growth. Use today's sunshine for drying harvested crops and prepare for natural watering on day 3.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="weather.js"></script>
+</body>
+</html>
